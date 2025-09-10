@@ -1,0 +1,6 @@
+// Smooth scroll & mobile nav + mailto form
+const $ = (sel) => document.querySelector(sel);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});$('#nav-links')?.classList.remove('open');$('#hamburger')?.classList.remove('active');}}));
+$('#hamburger')?.addEventListener('click',()=>{$('#hamburger').classList.toggle('active');$('#nav-links').classList.toggle('open');});
+const style=document.createElement('style');style.innerHTML=`#nav-links.open{display:grid;padding:1rem;gap:.75rem;background:#fff;border-top:1px solid #e5e7eb}@media(min-width:900px){#nav-links.open{display:flex}}`;document.head.appendChild(style);
+document.getElementById('contactForm')?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const to='pruittlegacycollective@gmail.com';const s=encodeURIComponent('Project Inquiry – Pruitt Legacy Collective');const b=encodeURIComponent(`Name: ${d.get('name')||''}\nEmail: ${d.get('email')||''}\nCompany: ${d.get('company')||''}\n\nMessage:\n${d.get('message')||''}`);window.location.href=`mailto:${to}?subject=${s}&body=${b}`;});document.getElementById('year').textContent=new Date().getFullYear();
